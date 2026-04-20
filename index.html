@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ray Munene | ML Engineer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        /* Smooth scrolling for the whole page */
+        html { scroll-behavior: smooth; }
+        
+        body { font-family: 'Inter', sans-serif; background-color: #fcfcfc; color: #111; overflow-x: hidden; }
+        .mono { font-family: 'Space Mono', monospace; }
+        canvas { position: fixed; top: 0; left: 0; z-index: -1; opacity: 0.35; }
+        .glass { background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(0,0,0,0.08); }
+        .yen-rule { height: 1px; background: linear-gradient(90deg, #111 0%, transparent 100%); width: 100%; margin: 2rem 0; }
+        
+        /* Offset for fixed navbar so anchors don't hide under the nav */
+        section { scroll-margin-top: 100px; }
+
+        @keyframes flow { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+        .floating { animation: flow 4s ease-in-out infinite; }
+        
+        /* Interactive nav links */
+        .nav-link { position: relative; transition: all 0.3s ease; }
+        .nav-link:hover { opacity: 0.7; letter-spacing: 0.5em; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <canvas id="bgCanvas"></canvas>
+
+    <nav class="fixed w-full z-50 px-10 py-8 flex justify-between items-center mix-blend-difference text-white">
+        <a href="#" class="mono font-bold tracking-tighter text-xl uppercase">Ray Munene</a>
+        <div class="space-x-10 text-[10px] uppercase tracking-[0.4em] hidden md:flex">
+            <a href="#identity" class="nav-link">Identity</a>
+            <a href="#systems" class="nav-link">Systems</a>
+            <a href="#awards" class="nav-link">Awards</a>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-8 pt-48">
+        
+        <section id="identity" class="mb-40">
+            <div class="grid md:grid-cols-12 gap-8">
+                <div class="md:col-span-8">
+                    <p class="mono text-xs uppercase tracking-[0.5em] text-gray-400 mb-6 font-semibold">Machine Learning Engineer</p>
+                    <h1 class="text-7xl md:text-9xl font-light tracking-tighter leading-[0.85] mb-10">
+                        Ray <br> <span class="font-bold">Munene</span>
+                    </h1>
+                    <div class="max-w-xl text-lg leading-relaxed text-gray-700 font-light space-y-6">
+                        <p>
+                            Ray Munene is a deep-tech innovator architecting the future of <strong>applied artificial intelligence</strong> across the African continent. With a focus on high-stakes environments, his work spans the trajectory from <strong>Autonomous Vehicle perception</strong> to <strong>Neural Signal Interpretation</strong>.
+                        </p>
+                        <p>
+                            As the technical visionary behind <strong>Sema Labs</strong>, Ray is solving the "low-resource language" problem—ensuring that the next billion AI users can interact with technology in their native dialects. His approach bypasses pure academic theory in favor of <strong>production-grade deployment</strong>.
+                        </p>
+                    </div>
+                </div>
+                <div class="md:col-span-4 flex flex-col justify-end">
+                    <div class="border-l-2 border-black pl-6 py-2">
+                        <p class="mono text-[10px] uppercase tracking-widest text-gray-400 mb-2">Philosophy</p>
+                        <p class="text-sm italic leading-relaxed">
+                            "Intelligence is only as valuable as its accessibility. I build bridges between complex neural architectures and the granular linguistic fabric of East Africa."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="yen-rule"></div>
+
+        <section id="awards" class="mb-40">
+            <h2 class="mono text-xs uppercase tracking-[0.5em] text-gray-400 mb-16">Accolades & Recognition</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-1">
+                <div class="glass p-10 hover:bg-black hover:text-white transition-all duration-700 group">
+                    <h3 class="text-2xl font-bold mb-2">1st Place</h3>
+                    <p class="text-xs mono opacity-60 uppercase mb-4">Africastalking X Google</p>
+                    <p class="text-sm font-light leading-snug opacity-0 group-hover:opacity-100 transition-opacity">Recognized for excellence in building scalable African-centric AI solutions.</p>
+                </div>
+                <div class="glass p-10 hover:bg-black hover:text-white transition-all duration-700 group">
+                    <h3 class="text-2xl font-bold mb-2">3rd Place</h3>
+                    <p class="text-xs mono opacity-60 uppercase mb-4">AT4D Hackathon 2026</p>
+                    <p class="text-sm font-light leading-snug opacity-0 group-hover:opacity-100 transition-opacity">Global podium finish for advancing technology for development goals.</p>
+                </div>
+                <div class="glass p-10 hover:bg-black hover:text-white transition-all duration-700 group">
+                    <h3 class="text-2xl font-bold mb-2">AWS Startup</h3>
+                    <p class="text-xs mono opacity-60 uppercase mb-4">Sema Labs — AWS 4 Startups</p>
+                    <p class="text-sm font-light leading-snug opacity-0 group-hover:opacity-100 transition-opacity">Selected into the elite AWS ecosystem to scale production ML infrastructure.</p>
+                </div>
+                <div class="glass p-10 hover:bg-black hover:text-white transition-all duration-700 group">
+                    <h3 class="text-2xl font-bold mb-2">Grantee</h3>
+                    <p class="text-xs mono opacity-60 uppercase mb-4">Adaption Labs</p>
+                    <p class="text-sm font-light leading-snug opacity-0 group-hover:opacity-100 transition-opacity">Inaugural grant winner for high-impact AI tools in underserved regions.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="systems" class="mb-40">
+            <h2 class="mono text-xs uppercase tracking-[0.5em] text-gray-400 mb-16">Core Engineering Systems</h2>
+            
+            <div class="grid md:grid-cols-2 gap-20 items-center mb-32">
+                <div class="relative">
+                    <div class="absolute -top-10 -left-10 text-[120px] font-bold text-gray-100 -z-10 mono">01</div>
+                    <h3 class="text-5xl font-light tracking-tight mb-6">Autonomy & <br><strong>Perception</strong></h3>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                        Ray engineered a computer vision pipeline that secured a <strong>Top 10% Global Ranking</strong> in the AWS DeepRacer League. The system utilizes reinforcement learning and real-time lane detection to navigate complex simulations.
+                    </p>
+                    <ul class="mono text-[10px] space-y-2 uppercase tracking-widest text-black">
+                        <li>— Reinforcement Learning</li>
+                        <li>— OpenCV / Computer Vision</li>
+                        <li>— Latency Optimization</li>
+                    </ul>
+                </div>
+                <div class="h-96 bg-gray-100 glass flex items-center justify-center floating">
+                    <span class="mono text-gray-300 text-xs tracking-widest">[ NEURAL_PERCEPTION_RENDER ]</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-20 items-center">
+                <div class="order-2 md:order-1 h-96 bg-gray-100 glass flex items-center justify-center">
+                    <span class="mono text-gray-300 text-xs tracking-widest">[ DIALECT_MODEL_V3 ]</span>
+                </div>
+                <div class="order-1 md:order-2 relative">
+                    <div class="absolute -top-10 -right-10 text-[120px] font-bold text-gray-100 -z-10 mono">02</div>
+                    <h3 class="text-5xl font-light tracking-tight mb-6">Sema Labs: <br><strong>Linguistic AI</strong></h3>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                        Solving the data scarcity issue for African languages. By building custom dataset pipelines and fine-tuning models like <strong>LLaMA 3.1</strong>, he has created an AI Phone Assistant that manages calls in local Kenyan dialects.
+                    </p>
+                    <ul class="mono text-[10px] space-y-2 uppercase tracking-widest text-black">
+                        <li>— Multilingual NLP</li>
+                        <li>— Dialect Fine-Tuning</li>
+                        <li>— Scalable Cloud ML</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-40 py-20 border-y border-black/10">
+            <div class="grid md:grid-cols-3 gap-12">
+                <div>
+                    <h4 class="mono text-xs font-bold uppercase tracking-widest mb-4">Ecosystem Influence</h4>
+                    <p class="text-sm leading-relaxed text-gray-500">As a Community Tech Lead, Ray mentors the next generation of African builders, ensuring the pipeline for ML talent is as robust as the systems they create.</p>
+                </div>
+                <div>
+                    <h4 class="mono text-xs font-bold uppercase tracking-widest mb-4">Thought Leadership</h4>
+                    <p class="text-sm leading-relaxed text-gray-500">Contributing writer for <strong>Techweez</strong> and <strong>Lighthouse</strong>, translating complex engineering narratives into accessible insights.</p>
+                </div>
+                <div>
+                    <h4 class="mono text-xs font-bold uppercase tracking-widest mb-4">Recognized By</h4>
+                    <p class="text-sm leading-relaxed text-gray-500">Formally recognized for technical excellence and impact by Safaricom, Google, Microsoft, and Moringa School.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="pb-20 flex flex-col md:flex-row justify-between items-center opacity-50 mono text-[10px] tracking-widest uppercase">
+            <p>© 2026 Ray Munene. All Systems Nominal.</p>
+            <div class="flex gap-8 mt-4 md:mt-0">
+                <a href="#" class="hover:text-black">LinkedIn</a>
+                <a href="#" class="hover:text-black">Twitter</a>
+                <a href="#" class="hover:text-black">GitHub</a>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Three.js Flowing Background
+        const canvas = document.getElementById('bgCanvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.position.z = 5;
+
+        const points = [];
+        for (let i = 0; i < 3000; i++) {
+            points.push((Math.random() - 0.5) * 12, (Math.random() - 0.5) * 12, (Math.random() - 0.5) * 12);
+        }
+        
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+        const material = new THREE.PointsMaterial({ size: 0.015, color: 0x000000 });
+        const cloud = new THREE.Points(geometry, material);
+        scene.add(cloud);
+
+        function animate() {
+            requestAnimationFrame(animate);
+            cloud.rotation.y += 0.0008;
+            cloud.rotation.x += 0.0003;
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        animate();
+    </script>
+</body>
+</html>
